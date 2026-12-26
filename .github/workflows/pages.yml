@@ -31,7 +31,7 @@ jobs:
               raise SystemExit('Configure the basemap-only, referrer-restricted ATLAS_ARCGIS_API_KEY secret.')
           output = Path('_site')
           output.mkdir()
-          for name in ['index.html', 'mark.svg', 'style.css', 'ui-language.js', '.nojekyll']:
+          for name in ['index.html', 'mark.svg', 'style.css', 'ui-language.js', 'bootstrap.js', '.nojekyll']:
               shutil.copy2(name, output / name)
           shutil.copytree('assets', output / 'assets')
           script = Path('app.js').read_text(encoding='utf-8')
