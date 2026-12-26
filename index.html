@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#10151d">
+  <meta name="description" content="在可旋转的地球上浏览建筑与事务所，从珠江三角洲一路放大至深圳街区的真实屋顶影像。" data-en-content="Explore architecture projects and studios on a globe. Zoom from the Pearl River Delta to aerial views of Shenzhen rooftops.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title data-en="Meridian Atlas · Architectural Globe">经纬图集 · 建筑地球志</title>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand-group">
+      <button id="brand" class="brand" title="返回全球" aria-label="返回全球" data-en-label="Return to the globe"><img src="./mark.svg" width="27" height="27" alt=""></button>
+      <div class="language-switch" role="group" aria-label="界面语言" data-en-label="Interface language">
+        <button type="button" lang="zh-CN" data-language="zh" aria-pressed="true" aria-label="中文" title="中文">中文</button><span aria-hidden="true">/</span><button type="button" lang="en" data-language="en" aria-pressed="false" aria-label="English" title="English">EN</button>
+      </div>
+    </div>
+    <nav class="view-nav" aria-label="浏览工具" data-en-label="Browse tools">
+      <button id="view-globe" aria-pressed="true"><i data-icon="globe"></i><span data-en="Back to globe">返回地球</span></button>
+      <button id="filter-toggle" aria-expanded="false" aria-controls="filter-menu"><i data-icon="layers"></i><span data-en="Layers">图层</span></button>
+      <button id="view-index" aria-pressed="false"><i data-icon="index"></i><span data-en="Index">索引</span></button>
+      <button class="icon-button about-open" id="about-open" title="关于图集与影像来源" aria-label="关于图集与影像来源" data-en-label="About the atlas and its imagery"><i data-icon="info"></i></button>
+    </nav>
+  </header>
+  <main class="layout" id="layout">
+    <section class="map-column" aria-label="建筑地球仪" data-en-label="Architectural globe">
+      <div class="map-frame" id="map-frame">
+        <div id="globe-stage" role="application" tabindex="0" aria-label="可旋转的地球，方向键平移，加减键缩放，Home 回到全球" data-en-label="Interactive globe. Use the arrow keys to pan, plus and minus to zoom, and Home to return to the global view."></div>
+        <div class="pin-layer" id="pin-layer"></div>
+        <div class="sr-only" id="scope-name">全球视野</div>
+        <div class="map-tools" aria-label="地图控制" data-en-label="Map controls">
+          <button id="zoom-in" title="放大" aria-label="放大" data-en-label="Zoom in"><i data-icon="plus"></i></button>
+          <button id="zoom-out" title="缩小" aria-label="缩小" data-en-label="Zoom out"><i data-icon="minus"></i></button>
+          <button id="speed-toggle" title="缩放速度" aria-label="缩放速度" aria-expanded="false" aria-controls="speed-panel">85%</button>
+          <button id="reset" title="返回全球" aria-label="返回全球" data-en-label="Return to the globe"><i data-icon="home"></i></button>
+          <section id="speed-panel" hidden aria-labelledby="speed-label">
+            <div><label id="speed-label" for="speed-range" data-en="Zoom speed">缩放速度</label><output id="speed-value" for="speed-range">85%</output></div>
+            <p id="speed-baseline" data-en="100% is the original zoom speed.">100% 为初版速度</p>
+            <input id="speed-range" type="range" min="25" max="150" step="5" value="85" aria-describedby="speed-baseline">
+            <footer><span data-en="Slow">慢</span><button type="button" id="speed-default" data-en="Reset to default">恢复默认</button><span data-en="Fast">快</span></footer>
+          </section>
+        </div>
+        <div class="map-bottom" aria-label="地图比例" data-en-label="Map scale"><span id="coordinate" class="sr-only"></span><span id="altitude" class="sr-only"></span><span id="scale" class="scale"></span></div>
+        <button class="data-credit" id="data-credit" title="查看完整影像来源"></button>
+      </div>
+      <nav class="locations" aria-label="快速定位" data-en-label="Quick locations"><i data-icon="locate" aria-hidden="true"></i><div id="location-buttons"></div></nav>
+    </section>
+    <section class="filter-menu" id="filter-menu" hidden aria-labelledby="filter-title"><div class="section-title"><h2 id="filter-title" data-en="Visible markers">显示点位</h2><span id="record-count"></span></div><div class="filters" id="filters"></div>
+      <div class="estuary-option">
+        <label><input id="compare-estuary" type="checkbox"><span data-en="Pearl River Estuary · single date">珠江口同日影像</span></label>
+        <div><small data-en="7 Oct 2026 · Regional">2026.10.07 · 区域尺度</small><button id="locate-estuary" type="button" data-en="View estuary">查看河口</button></div>
+      </div>
+    </section>
+    <aside class="editorial" aria-label="所选建筑资料" data-en-label="Selected project details"><article id="detail" class="detail" hidden></article></aside>
+    <section class="directory" id="directory" aria-labelledby="directory-title" hidden>
+      <div class="directory-head"><h1 id="directory-title" data-en="Project index">项目索引</h1><p id="dir-tally"></p></div>
+      <div class="directory-controls"><label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="搜索项目、城市或事务所" aria-label="搜索项目、城市或事务所" data-en-label="Search projects, cities or studios"></label><select id="dir-status" aria-label="索引筛选" data-en-label="Filter the index"><option value="all" data-en="All categories">全部类别</option><option value="built" data-en="Completed">已建成</option><option value="ongoing" data-en="In progress">进行中</option><option value="office" data-en="Studios">事务所</option></select></div>
+      <div id="dir-list"></div>
+    </section>
+  </main>
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="dialog-top"><span class="collection"><span class="short-rule"></span><span data-en="Meridian Atlas">经纬图集</span></span><button class="icon-button" id="about-close" aria-label="关闭说明" data-en-label="Close information"><i data-icon="close"></i></button></div>
+    <h2 id="about-title" data-en="About the architectural globe">关于建筑地球志</h2>
+    <div id="about-copy">
+      <section class="about-section"><p data-en="This independent atlas maps architectural projects and studios. Select a marker to see the design team, photographs and project details.">这份独立图集收录建筑项目及事务所点位。点击点位可以查看设计团队、照片与项目资料。</p></section>
+      <section class="about-section">
+        <h3 data-en="Surface imagery">地表影像</h3><p id="service-status" role="status">正在连接 Esri World Imagery…</p><p id="source-date"></p>
+        <p><span data-en="As you zoom from the globe to a neighborhood, CesiumJS loads ">从全球放大到街区，CesiumJS 按当前视野加载 </span><a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener">Esri World Imagery</a><span data-en=" for the current view. Esri, Vantor, Earthstar Geographics and the GIS User Community contribute imagery. Capture dates and resolution vary by location.">。数据由 Esri、Vantor、Earthstar Geographics 及 GIS 用户社区提供。各地的采集日期与清晰度不同。</span></p>
+        <p><span data-en="In Layers, select the single-date view of the Pearl River Estuary to see a Sentinel-2A satellite pass on 7 October 2026. Clouds and their shadows may be visible. Zoom in to return to the high-resolution neighborhood imagery. ">图层菜单中的「珠江口同日影像」可查看 2026 年 10 月 7 日同一次 Sentinel-2A 过境拍摄的河口。区域内可能看到当天的云和云影；放大到街区后恢复高分辨率底图。</span><a href="./assets/estuary/credits.html" target="_blank" rel="noopener" data-en="Imagery coverage and sources">影像范围与来源</a></p>
+        <div class="survey-links"><a href="?view=shekou" data-en="Sea World, Shekou">蛇口海上世界</a><a href="?view=shenzhen" data-en="Huangjinshan, Bantian">坂田黄金山</a><a href="?view=istanbul" data-en="Istanbul">伊斯坦布尔</a></div>
+        <details class="service-options">
+          <summary data-en="Imagery connection settings">影像连接设置</summary>
+          <p><span data-en="This testing site uses the ArcGIS credential supplied with CesiumJS for evaluation only. A production deployment needs its own authorized ArcGIS credential. A key entered here stays in memory for this page session. ">本测试站使用 CesiumJS 随附的 ArcGIS 评估凭据，仅供功能评估。正式部署须配置自己的授权凭据。在这里输入的密钥仅用于当前页面会话。</span><a href="https://cesium.com/learn/cesiumjs/ref-doc/ArcGisMapService.html" target="_blank" rel="noopener" data-en="Evaluation terms">评估说明</a></p>
+          <form id="esri-form"><label for="esri-key" lang="en">ArcGIS API key</label><div><input id="esri-key" type="password" autocomplete="off" spellcheck="false" required><button type="submit" data-en="Connect">连接</button></div></form>
+          <div class="survey-links"><button id="retry-imagery" data-en="Connect evaluation imagery">连接评估影像</button><button id="open-imagery" data-en="Use open imagery">使用开放影像</button></div>
+        </details>
+      </section>
+      <section class="about-section">
+        <h3 data-en="Open imagery and the night sky">开放底图与星空</h3>
+        <p><span data-en="The globe can display Esri imagery or NASA’s cloud-free surface mosaic. The Milky Way comes from NASA’s all-sky map. The positions of the Sun and Moon follow the current time. Earth’s surface is lit evenly. ">全球地表可在 Esri 与 NASA 开放底图之间切换。开放模式采用 NASA 无云地表合成。银河来自 NASA 的全天星图，太阳和月球按当前时间投影。地球表面均匀照明。</span><a href="./assets/globe/credits.html" target="_blank" rel="noopener" data-en="Earth and celestial imagery">地球与天体来源</a> · <a href="./assets/globe/sky/credits.html" target="_blank" rel="noopener" data-en="Star map credits">星图来源</a></p>
+        <p><span data-en="In open imagery mode, Shenzhen uses a ">切换到开放影像后，深圳可浏览 </span><a href="./assets/shenzhen/credits.html" target="_blank" rel="noopener" data-en="Sentinel-2 surface mosaic">Sentinel-2 地表合成</a><span data-en=". Other areas use EOX imagery. Orthophotos also cover parts of Bantian and Copenhagen. ">。其他区域使用 EOX，坂田与哥本哈根的部分街区另有正射影像。</span><a href="./assets/regions/credits.html" target="_blank" rel="noopener" data-en="Regional coverage and sources">区域来源与覆盖</a> · <a href="./assets/projects/credits.html" target="_blank" rel="noopener" data-en="Architectural photo credits">建筑照片署名</a></p>
+      </section>
+      <section class="about-section"><h3 data-en="Map controls">地图操作</h3><p data-en="Drag to rotate the globe. Scroll or pinch to zoom around a point. Select a cluster to see its projects. Use the arrow keys to pan, plus and minus to zoom, and Home to return to the global view.">拖动旋转，滚轮或双指沿当前位置缩放。点击聚合标记可以展开项目。键盘方向键移动视野，＋、－缩放，Home 返回全球。</p></section>
+    </div>
+  </dialog>
+  <p class="sr-only" id="announce" role="status"></p>
+  <noscript>请在浏览器中启用 JavaScript，以旋转地球并查看建筑项目。 <span lang="en">Enable JavaScript to explore the globe and its architectural projects.</span></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
