@@ -73,9 +73,9 @@
         <div class="survey-links"><a href="?view=shekou" data-en="Sea World, Shekou">蛇口海上世界</a><a href="?view=shenzhen" data-en="Huangjinshan, Bantian">坂田黄金山</a><a href="?view=istanbul" data-en="Istanbul">伊斯坦布尔</a></div>
         <details class="service-options">
           <summary data-en="Imagery connection settings">影像连接设置</summary>
-          <p><span data-en="This testing site uses the ArcGIS credential supplied with CesiumJS for evaluation only. A production deployment needs its own authorized ArcGIS credential. A key entered here stays in memory for this page session. ">本测试站使用 CesiumJS 随附的 ArcGIS 评估凭据，仅供功能评估。正式部署须配置自己的授权凭据。在这里输入的密钥仅用于当前页面会话。</span><a href="https://cesium.com/learn/cesiumjs/ref-doc/ArcGisMapService.html" target="_blank" rel="noopener" data-en="Evaluation terms">评估说明</a></p>
+          <p><span data-en="This site uses its own ArcGIS basemap credential restricted to this GitHub Pages domain. A replacement key entered here is used only for this page session. ">本站使用专用 ArcGIS 底图凭据，并限制为本 GitHub Pages 域名。在这里输入的替代密钥仅用于当前页面会话。</span><a href="https://developers.arcgis.com/documentation/security-and-authentication/api-key-authentication/" target="_blank" rel="noopener" data-en="API key access">凭据说明</a></p>
           <form id="esri-form"><label for="esri-key" lang="en">ArcGIS API key</label><div><input id="esri-key" type="password" autocomplete="off" spellcheck="false" required><button type="submit" data-en="Connect">连接</button></div></form>
-          <div class="survey-links"><button id="retry-imagery" data-en="Connect evaluation imagery">连接评估影像</button><button id="open-imagery" data-en="Use open imagery">使用开放影像</button></div>
+          <div class="survey-links"><button id="retry-imagery" data-en="Reconnect imagery">重新连接影像</button><button id="open-imagery" data-en="Use open imagery">使用开放影像</button></div>
         </details>
       </section>
       <section class="about-section">
@@ -88,6 +88,6 @@
   </dialog>
   <p class="sr-only" id="announce" role="status"></p>
   <noscript>请在浏览器中启用 JavaScript，以旋转地球并查看建筑项目。 <span lang="en">Enable JavaScript to explore the globe and its architectural projects.</span></noscript>
-  <script type="module" src="./app.js?v=mobile-globe-2"></script>
+  <script type="module" src="./app.js?v=arcgis-owned-1"></script>
 </body>
 </html>
