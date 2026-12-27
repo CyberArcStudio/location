@@ -40,6 +40,7 @@ jobs:
               raise SystemExit('Expected exactly one deployment key placeholder.')
           (output / 'app.js').write_text(script.replace(marker, json.dumps(key)), encoding='utf-8')
           PY
+          node stamp-release.mjs _site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
